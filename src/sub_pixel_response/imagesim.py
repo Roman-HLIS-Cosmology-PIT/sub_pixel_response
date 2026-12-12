@@ -11,6 +11,7 @@ import astropy.io as aio
 import galsim
 import galsim.roman
 import numpy as np
+import psfsim
 import pytz
 from astropy import constants as const
 from astropy import units as u
@@ -679,7 +680,10 @@ def run_simulation(config_path):
     filter_name = config["FILTER"]
 
     # Read PSF file from configuration file
-    psf_file = config["PSFFILE"]
+    psf_file = psfsim.legendre.psfsim_to_legendre(
+        sca_num, stamp_size=32, oversamp=6, legendre_order=1, write_coeffs=True, config=config["PSFFILE"]
+    )
+    # psf_file = config["PSFFILE"]
 
     # Prepare arguments for parallel processing
     multiprocess_stars = functools.partial(

@@ -95,6 +95,8 @@ def run_all_scas(WFI_RACEN, WFI_DECCEN, WFI_LONPOLE):
 
         print("normalized lonpole:", np.degrees(phi) % 360.0)
 
+        # Good place to call PSFSim here
+
         # write a temporary yaml
         temp_yaml = config_dir / f"config_sca_{sca:02d}.yaml"
         with open(temp_yaml, "w") as f:
