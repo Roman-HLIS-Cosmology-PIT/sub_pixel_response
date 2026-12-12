@@ -5,3 +5,4 @@ pandas
 scipy
 furry-parakeet
 fitsio
+psfsim>=1.1.0
